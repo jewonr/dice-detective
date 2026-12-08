@@ -315,9 +315,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
 <body>
 
 <header class="top">
-  <div class="kicker">GES 코딩수학 · 확률 수사대</div>
   <h1>수상한 <em>주사위</em> 탐정</h1>
-  <p class="tagline">많이 굴려 볼수록 진실에 가까워진다</p>
 </header>
 
 <!-- 설정 -->
@@ -327,13 +325,6 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
     <span class="label">사건 파일 · 조작된 주사위</span>
     <span class="stamp">극비</span>
   </div>
-  <p class="brief">
-    마을 보드게임 카페에 이상한 주사위가 하나 있다는 제보가 들어왔다.
-    여섯 눈 중 <b>딱 하나</b>가 다른 눈보다 자주 나온다고 한다.
-    탐정들은 수사비(코인)를 내고 주사위를 굴려 기록을 모은다.
-    범인 눈을 먼저 정확히 지목하는 탐정이 사건을 해결한다.
-  </p>
-
   <div class="field">
     <h2 class="section-title">탐정 명단 <small>2~4명</small></h2>
     <div class="players-edit" id="playersEdit"></div>
@@ -346,13 +337,12 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
   </div>
 
   <div class="field">
-    <h2 class="section-title">수사비 <small>탐정마다 받는 코인</small></h2>
+    <h2 class="section-title">수사비</h2>
     <div class="choices" id="coinChoices"></div>
   </div>
 
   <ol class="rules">
     <li>내 차례에는 <b>1번 굴리기(코인 1)</b>, <b>5번 굴리기(코인 3)</b>, <b>범인 지목</b>, <b>지켜보기</b> 중 하나를 해요.</li>
-    <li>굴린 결과는 모든 탐정이 함께 봐요. 남이 굴린 기록도 단서예요!</li>
     <li>지목이 맞으면 사건 해결! 틀리면 그 탐정은 이번 사건에서 빠져요.</li>
     <li>코인이 다 떨어지면 다음 차례에는 반드시 범인을 지목해야 해요.</li>
   </ol>
@@ -372,10 +362,10 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
       </div>
     </div>
 
-    <div class="tray" id="tray"><span class="hint">주사위를 굴려 단서를 모으세요</span></div>
+    <div class="tray" id="tray"></div>
 
     <div class="chart-wrap">
-      <h2 class="section-title">수사 기록판 <small>눈마다 나온 횟수와 실험적 확률</small></h2>
+      <h2 class="section-title">수사 기록판</h2>
       <div class="chart" id="chart"></div>
       <div class="legend">
         <span><span class="dash"></span>보통 주사위라면 1/6 ≈ 0.167</span>
@@ -385,7 +375,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
 
     <div class="recent">
       <h3>최근 굴린 결과</h3>
-      <div class="recent-list" id="recent"><span class="empty">아직 기록이 없어요</span></div>
+      <div class="recent-list" id="recent"></div>
     </div>
 
     <div class="actions">
@@ -441,7 +431,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
       <button class="btn-red" id="llnBtn">1,000번 굴려 보기</button>
     </div>
     <canvas id="lln"></canvas>
-    <div class="lln-stats" id="llnStats"><span>버튼을 눌러 실험해 보세요. 굴릴수록 선이 어디로 다가갈까요?</span></div>
+    <div class="lln-stats" id="llnStats"></div>
   </div>
 
   <div class="modal-btns">
@@ -454,7 +444,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
 <div class="overlay hidden" id="accuseModal">
   <div class="modal paper">
     <h2>범인은 몇 번 눈인가?</h2>
-    <p id="accuseWho">틀리면 이번 사건 수사에서 빠져요. 기록판을 잘 살펴보세요.</p>
+    <p id="accuseWho"></p>
     <div class="suspects" id="suspects"></div>
     <div class="modal-btns">
       <button class="btn-plain" id="accuseCancel">조금 더 수사하기</button>
@@ -535,7 +525,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
     COIN_OPTS.forEach((c) => {
       const b = document.createElement('button');
       b.className = 'choice' + (cfg.coins === c ? ' on' : '');
-      b.innerHTML = `<strong>🪙 ${c}개</strong><span>${c === 6 ? '짧고 긴장감 있게' : c === 10 ? '기본' : '여유 있게 수사'}</span>`;
+      b.innerHTML = `<strong>🪙 ${c}개</strong>`;
       b.onclick = () => { cfg.coins = c; renderSetup(); };
       $('coinChoices').appendChild(b);
     });
@@ -565,8 +555,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
     $('caseStamp').textContent = `사건 No.${String(no).padStart(3, '0')}`;
     $('diffLabel').textContent = d.label;
     $('suspectProb').textContent = d.frac;
-    $('tray').innerHTML = '<span class="hint">주사위를 굴려 단서를 모으세요</span>';
-    addLog(`사건 No.${String(no).padStart(3, '0')} 수사 시작! 범인 눈은 ${d.frac} 확률로 나와요.`);
+    $('tray').innerHTML = '';
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -636,7 +625,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
   function renderRecent() {
     const r = $('recent');
     r.innerHTML = '';
-    if (!S.recent.length) { r.innerHTML = '<span class="empty">아직 기록이 없어요</span>'; return; }
+    if (!S.recent.length) return;
     S.recent.slice(0, 30).forEach((f) => r.appendChild(dieEl(f, 'sm')));
   }
 
@@ -659,7 +648,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
     $('turnName').textContent = p.name;
     $('turnName').style.color = '#fff4e0';
     const forced = p.coins === 0;
-    $('turnSub').textContent = forced ? '코인이 없어요! 범인을 지목해야 해요.' : '탐정의 차례 · 어떻게 수사할까요?';
+    $('turnSub').textContent = forced ? '코인이 없어요! 범인을 지목해야 해요.' : '탐정의 차례';
     $('roll1').disabled = busy || p.coins < 1;
     $('roll5').disabled = busy || p.coins < 3;
     $('passBtn').disabled = busy || forced;
@@ -749,7 +738,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
       box.appendChild(b);
     }
     $('accuseOk').disabled = true;
-    $('accuseWho').textContent = `${S.players[S.cur].name} 탐정, 틀리면 이번 사건 수사에서 빠져요. 지금까지 ${S.total}번 굴렸어요.`;
+    $('accuseWho').textContent = '틀리면 이번 사건에서 빠져요.';
     $('accuseModal').classList.remove('hidden');
   };
   $('accuseCancel').onclick = () => $('accuseModal').classList.add('hidden');
@@ -768,7 +757,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
       wins[p.name] = (wins[p.name] || 0) + 1;
       vs.textContent = '정답';
       $('verdictTitle').textContent = `${p.name} 탐정이 사건을 해결했어요!`;
-      $('verdictText').textContent = `범인은 ${S.face}번 눈이었어요. ${S.total}번 굴린 기록으로 찾아냈어요.`;
+      $('verdictText').textContent = `범인은 ${S.face}번 눈이었어요.`;
       addLog(`<b>${esc(p.name)}</b> ${pick}번 눈 지목 → 정답!`);
     } else {
       p.out = true;
@@ -844,7 +833,7 @@ pre.code .hl { background: rgba(179,38,30,.45); border-radius: 3px; }
     lines.push('', `<span class="c">// ${S.face}번 눈의 범위 폭 = ${fix3(S.probs[S.face - 1])}</span>`, `<span class="c">// 다른 눈의 범위 폭 = ${fix3(S.probs[S.face === 1 ? 1 : 0])}</span>`);
     $('code').innerHTML = lines.join('\n');
 
-    $('llnStats').innerHTML = '<span>버튼을 눌러 실험해 보세요. 굴릴수록 선이 어디로 다가갈까요?</span>';
+    $('llnStats').innerHTML = '';
     drawLLN(null, 0);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
